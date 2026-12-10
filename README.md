@@ -17,7 +17,7 @@
 
 ### 方式一：下载 Release 安装包（提供 `.crx` 与 `.zip`）
 
-前往本仓库 [Releases](https://github.com/A-LazyBones/auto-skip/releases) 页面下载最新版本附件：
+前往本仓库 [Releases](https://github.com/LazyBones688/auto-skip/releases) 页面下载最新版本附件：
 
 - **`.zip` 压缩包（原版 Chrome 推荐）**：
   1. 下载 `auto-skip-v*.zip`。
@@ -30,7 +30,7 @@
 ### 方式二：从源码克隆
 
 ```bash
-git clone https://github.com/A-LazyBones/auto-skip.git
+git clone https://github.com/LazyBones688/auto-skip.git
 ```
 
 然后在 `chrome://extensions/` 开启 **开发者模式**，点击 **加载已解压的扩展程序** 选择克隆目录即可。

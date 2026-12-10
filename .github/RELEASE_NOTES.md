@@ -19,4 +19,4 @@
 
 ### 开源协议
 
-本项目基于 [MIT License](https://github.com/A-LazyBones/auto-skip/blob/main/LICENSE) 完全开源，可自由下载、使用、修改与分发。
+本项目基于 [MIT License](https://github.com/LazyBones688/auto-skip/blob/main/LICENSE) 完全开源，可自由下载、使用、修改与分发。
