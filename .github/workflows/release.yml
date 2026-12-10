@@ -1,0 +1,39 @@
+name: Release Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Package extension zip
+        run: |
+          mkdir -p dist
+          zip -r "dist/auto-skip-${GITHUB_REF_NAME}.zip" \
+            manifest.json \
+            background.js \
+            content.js \
+            popup.html \
+            popup.css \
+            popup.js \
+            shared \
+            icons \
+            LICENSE \
+            README.md
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "dist/auto-skip-${GITHUB_REF_NAME}.zip" \
+            --title "AutoSkip ${GITHUB_REF_NAME}" \
+            --generate-notes

@@ -12,14 +12,22 @@
 
 ## 安装使用
 
-1. 下载或克隆本仓库：
-   ```bash
-   git clone https://github.com/A-LazyBones/auto-skip.git
-   ```
-2. 打开 Chrome 浏览器，访问 `chrome://extensions/`。
-3. 打开右上角 **开发者模式**。
-4. 点击 **加载已解压的扩展程序**，选择本项目目录。
-5. 在任意含 `<video>` 播放器的网页中点击扩展图标即可按当前剧集配置并启用。
+### 方式一：下载 Release 压缩包（推荐）
+
+1. 前往本仓库 [Releases](https://github.com/A-LazyBones/auto-skip/releases) 页面下载最新的 `auto-skip-v*.zip`。
+2. 打开 Chrome 浏览器，访问 `chrome://extensions/`，开启右上角 **开发者模式**。
+3. **方式 A**：将下载的 `.zip` 文件直接拖入 `chrome://extensions/` 页面；**或方式 B**：先解压 `.zip`，再点击 **加载已解压的扩展程序** 选择解压后的目录。
+4. 在任意含 `<video>` 播放器的网页中点击扩展图标即可按当前剧集配置并启用。
+
+> 说明：Chrome 单独打包格式为 `.crx`，但现代 Chrome 会拦截非 Chrome 应用商店来源的 `.crx` 直接拖入安装；因此开源分发统一提供 `.zip` 包。
+
+### 方式二：从源码克隆
+
+```bash
+git clone https://github.com/A-LazyBones/auto-skip.git
+```
+
+然后在 `chrome://extensions/` 开启 **开发者模式**，点击 **加载已解压的扩展程序** 选择克隆目录即可。
 
 ## 开源协议
 

@@ -2,3 +2,7 @@
 *.log
 *.swp
 .idea/
+dist/
+*.zip
+*.crx
+*.pem
