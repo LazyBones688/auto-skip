@@ -1,8 +1,29 @@
+# macOS
 .DS_Store
-*.log
-*.swp
+.AppleDouble
+.LSOverride
+._*
+
+# IDE / Editor
 .idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Build / Packaging / Keys
 dist/
+staging/
 *.zip
 *.crx
 *.pem
+*.key
+
+# Node / Logs / Temp
+node_modules/
+*.log
+*.tmp
+*.bak
+.env
+.env.*
