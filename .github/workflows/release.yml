@@ -15,25 +15,50 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Package extension zip
+      - name: Stage clean extension directory
         run: |
-          mkdir -p dist
-          zip -r "dist/auto-skip-${GITHUB_REF_NAME}.zip" \
-            manifest.json \
-            background.js \
-            content.js \
-            popup.html \
-            popup.css \
-            popup.js \
-            shared \
-            icons \
-            LICENSE \
-            README.md
+          mkdir -p staging dist
+          cp -R manifest.json background.js content.js popup.html popup.css popup.js shared icons LICENSE README.md staging/
 
-      - name: Create GitHub Release
+      - name: Package zip
+        run: |
+          (cd staging && zip -r "../dist/auto-skip-${GITHUB_REF_NAME}.zip" . -x "*.DS_Store")
+
+      - name: Package crx
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [ -n "$CHROME_BIN" ]; then
+            "$CHROME_BIN" --pack-extension="$PWD/staging" --no-message-box || true
+            if [ ! -f "$PWD/staging.crx" ] && command -v xvfb-run >/dev/null 2>&1; then
+              xvfb-run -a "$CHROME_BIN" --pack-extension="$PWD/staging" --no-message-box || true
+            fi
+          fi
+          if [ -f "$PWD/staging.crx" ]; then
+            mv "$PWD/staging.crx" "dist/auto-skip-${GITHUB_REF_NAME}.crx"
+            rm -f "$PWD/staging.pem"
+          else
+            npx --yes crx3 staging -o "dist/auto-skip-${GITHUB_REF_NAME}.crx"
+            rm -f staging.pem
+          fi
+          ls -lh dist/
+
+      - name: Prepare release notes
+        run: |
+          sed "s/{{VERSION}}/${GITHUB_REF_NAME}/g" .github/RELEASE_NOTES.md > dist/RELEASE_NOTES.md
+
+      - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" "dist/auto-skip-${GITHUB_REF_NAME}.zip" \
-            --title "AutoSkip ${GITHUB_REF_NAME}" \
-            --generate-notes
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "dist/auto-skip-${GITHUB_REF_NAME}.zip" "dist/auto-skip-${GITHUB_REF_NAME}.crx" --clobber
+            gh release edit "${GITHUB_REF_NAME}" \
+              --title "AutoSkip ${GITHUB_REF_NAME}" \
+              --notes-file dist/RELEASE_NOTES.md
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              "dist/auto-skip-${GITHUB_REF_NAME}.zip" \
+              "dist/auto-skip-${GITHUB_REF_NAME}.crx" \
+              --title "AutoSkip ${GITHUB_REF_NAME}" \
+              --notes-file dist/RELEASE_NOTES.md
+          fi

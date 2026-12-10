@@ -12,14 +12,17 @@
 
 ## 安装使用
 
-### 方式一：下载 Release 压缩包（推荐）
+### 方式一：下载 Release 安装包（提供 `.crx` 与 `.zip`）
 
-1. 前往本仓库 [Releases](https://github.com/A-LazyBones/auto-skip/releases) 页面下载最新的 `auto-skip-v*.zip`。
-2. 打开 Chrome 浏览器，访问 `chrome://extensions/`，开启右上角 **开发者模式**。
-3. **方式 A**：将下载的 `.zip` 文件直接拖入 `chrome://extensions/` 页面；**或方式 B**：先解压 `.zip`，再点击 **加载已解压的扩展程序** 选择解压后的目录。
-4. 在任意含 `<video>` 播放器的网页中点击扩展图标即可按当前剧集配置并启用。
+前往本仓库 [Releases](https://github.com/A-LazyBones/auto-skip/releases) 页面下载最新版本附件：
 
-> 说明：Chrome 单独打包格式为 `.crx`，但现代 Chrome 会拦截非 Chrome 应用商店来源的 `.crx` 直接拖入安装；因此开源分发统一提供 `.zip` 包。
+- **`.zip` 压缩包（原版 Chrome 推荐）**：
+  1. 下载 `auto-skip-v*.zip`。
+  2. 打开 Chrome 访问 `chrome://extensions/`，开启右上角 **开发者模式**。
+  3. 将 `.zip` 直接拖入页面，或先解压再点击 **加载已解压的扩展程序** 选择解压目录。
+- **`.crx` 扩展打包文件**：
+  1. 谷歌扩展标准单文件打包格式为 **`.crx`**，适合支持直接拖入 `.crx` 的 Chromium 浏览器或已配置允许策略的环境。
+  2. 注意：现代原版 Chrome 默认会拦截未上架 Chrome 应用商店的离线 `.crx`，若拖入提示无法添加，请改用同版本 `.zip` 安装。
 
 ### 方式二：从源码克隆
 
