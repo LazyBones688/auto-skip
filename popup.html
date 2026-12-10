@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoSkip 设置</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="AutoSkip" class="brand-icon" />
+        <div>
+          <div class="brand-title">AutoSkip</div>
+          <div class="brand-sub">按剧集指纹自动跳过片头片尾</div>
+        </div>
+      </div>
+      <label class="switch" title="插件全局总开关">
+        <input type="checkbox" id="masterEnabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card site-card">
+      <div class="site-row">
+        <div class="site-info">
+          <span class="site-label">当前网站</span>
+          <span class="site-host" id="currentHost">检测中...</span>
+        </div>
+        <span class="badge" id="ruleStatusBadge">检测中</span>
+      </div>
+      <div class="video-meta" id="videoMeta">正在检测当前标签页视频...</div>
+
+      <div class="scope-tabs" id="scopeTabs">
+        <button type="button" class="scope-tab active" data-scope="series" id="seriesScopeTab">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M10 9l5 3-5 3V9z"/></svg>
+          <span>当前剧集</span>
+        </button>
+        <button type="button" class="scope-tab" data-scope="site" id="siteScopeTab">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span>通用配置</span>
+        </button>
+      </div>
+      <div class="scope-hint" id="scopeHint">新剧默认不跳过，配置后自动记住当前剧集</div>
+    </section>
+
+    <!-- Tab 1: 当前剧集配置 -->
+    <section class="card form-card" id="seriesForm">
+      <div class="row between">
+        <span class="field-title">启用本剧自动跳过</span>
+        <label class="switch small">
+          <input type="checkbox" id="seriesEnabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="skip-box">
+        <div class="row between">
+          <label class="check-label">
+            <input type="checkbox" id="autoSkipIntro" />
+            <span>自动跳过片头</span>
+          </label>
+          <div class="num-wrap">
+            <input type="number" id="introSeconds" min="0" inputmode="numeric" />
+            <span>秒</span>
+          </div>
+        </div>
+        <div class="row between sub-row">
+          <span class="live-sec" id="liveIntroHint">当前播放: --</span>
+          <button type="button" id="setIntroNowBtn" class="mini-btn capture" disabled>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+            <span class="btn-label">设为当前位置</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="skip-box">
+        <div class="row between">
+          <label class="check-label">
+            <input type="checkbox" id="autoSkipOutro" />
+            <span>片尾提前触发</span>
+          </label>
+          <div class="num-wrap">
+            <input type="number" id="outroSeconds" min="0" inputmode="numeric" />
+            <span>秒</span>
+          </div>
+        </div>
+        <div class="row between sub-row">
+          <span class="live-sec" id="liveOutroHint">当前距结尾: --</span>
+          <button type="button" id="setOutroNowBtn" class="mini-btn capture" disabled>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+            <span class="btn-label">设为当前位置</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="row between">
+        <label class="check-label">
+          <input type="checkbox" id="autoNextEpisode" />
+          <span>片尾自动切换下一集</span>
+        </label>
+        <label class="check-label" title="开启后显示跳过提示以及片尾前 10 秒倒计时条">
+          <input type="checkbox" id="showToast" />
+          <span>提示与倒计时</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Tab 2: 通用配置（下一集按钮 + 兜底跳过） -->
+    <section class="card form-card hidden" id="siteForm">
+      <div class="field-block">
+        <div class="row between">
+          <span class="field-title">“下一集”按钮选择器（当前网站共用）</span>
+          <button type="button" id="pickNextBtn" class="mini-btn accent">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 16 2.5-6.5L20 11 4 4z"/></svg>
+            <span>网页点选</span>
+          </button>
+        </div>
+        <input
+          type="text"
+          id="nextBtnSelector"
+          class="text-input"
+          placeholder="留空则自动识别，或点击右上角“网页点选”"
+        />
+      </div>
+
+      <div class="row between">
+        <span class="field-title">检测频率</span>
+        <select id="checkIntervalMs" class="select-input">
+          <option value="500">每 0.5 秒</option>
+          <option value="1000">每 1 秒（推荐）</option>
+          <option value="1500">每 1.5 秒</option>
+          <option value="2000">每 2 秒</option>
+          <option value="3000">每 3 秒</option>
+        </select>
+      </div>
+
+      <div class="row between">
+        <span class="field-title" title="低于此时长的视频（如预告片/短视频）不自动跳过">最短视频时长过滤</span>
+        <div class="num-wrap">
+          <input type="number" id="minDurationSeconds" min="0" inputmode="numeric" />
+          <span>秒</span>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <span class="field-title">“下一集”文本匹配关键词（逗号分隔）</span>
+        <input
+          type="text"
+          id="nextBtnTexts"
+          class="text-input"
+          placeholder="下一集,下一话,下集,Next"
+        />
+      </div>
+
+      <div class="skip-box">
+        <div class="row between">
+          <span class="field-title" title="当某个站点每集地址都随机且取不到剧名时，可开启此兜底">未匹配剧集按兜底规则跳过</span>
+          <label class="switch small">
+            <input type="checkbox" id="fallbackEnabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row between sub-row" id="fallbackTimesRow">
+          <div class="num-wrap">
+            <span>片头</span>
+            <input type="number" id="fallbackIntroSeconds" min="0" inputmode="numeric" />
+            <span>秒</span>
+          </div>
+          <div class="num-wrap">
+            <span>片尾</span>
+            <input type="number" id="fallbackOutroSeconds" min="0" inputmode="numeric" />
+            <span>秒</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button type="button" id="manualSkipIntroBtn" class="action-btn">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l7 6-7 6V6zM13 6l7 6-7 6V6z"/></svg>
+        <span>跳过片头</span>
+      </button>
+      <button type="button" id="manualNextBtn" class="action-btn">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l9 6-9 6V6zM18 6v12"/></svg>
+        <span>下一集</span>
+      </button>
+      <button type="button" id="toggleSeriesListBtn" class="action-btn">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+        <span>已存剧集 (<span id="seriesCount">0</span>)</span>
+      </button>
+    </section>
+
+    <section class="card sites-drawer hidden" id="seriesDrawer">
+      <div class="row between">
+        <span class="field-title">已保存的剧集配置</span>
+        <button type="button" id="clearAllSeriesBtn" class="mini-btn danger hidden">清空全部</button>
+      </div>
+      <div id="seriesList" class="sites-list"></div>
+    </section>
+
+    <footer class="footer">
+      <span id="saveStatus">设置会自动保存</span>
+    </footer>
+  </div>
+
+  <script src="shared/config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

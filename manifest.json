@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "AutoSkip - 通用视频片头片尾跳过助手",
+  "version": "1.0.0",
+  "description": "通用网页视频自动跳过片头、片尾并自动播放下一集，支持全局默认配置与分网站独立配置、检测频率设置及网页点选下一集按钮。",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AutoSkip 视频片头片尾跳过助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["shared/config.js", "content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
