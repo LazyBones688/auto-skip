@@ -53,6 +53,9 @@ jobs:
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
             gh release upload "${GITHUB_REF_NAME}" "dist/auto-skip-${GITHUB_REF_NAME}.zip" "dist/auto-skip-${GITHUB_REF_NAME}.crx" --clobber
             gh release edit "${GITHUB_REF_NAME}" \
+              --tag "${GITHUB_REF_NAME}" \
+              --target main \
+              --draft=false \
               --title "AutoSkip ${GITHUB_REF_NAME}" \
               --notes-file dist/RELEASE_NOTES.md
           else
